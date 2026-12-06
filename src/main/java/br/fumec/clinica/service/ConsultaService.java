@@ -10,7 +10,7 @@ import br.fumec.clinica.model.Pet;
 import br.fumec.clinica.repository.ConsultaRepository;
 
 /**
- * Service de Consulta: regras de negócio das consultas.
+ *regras de negócio das consultas.
  */
 @Service
 @Transactional(readOnly = true)
@@ -43,9 +43,8 @@ public class ConsultaService {
 
     /**
      * Cadastra ou atualiza uma consulta.
-     * Regras de negócio:
-     *  - o pet informado precisa existir;
-     *  - a data da consulta não pode ser anterior ao nascimento do pet.
+     *  o pet informado precisa existir;
+     *  a data da consulta nao pode ser anterior ao nascimento do pet.
      */
     @Transactional
     public Consulta salvar(Consulta consulta) {

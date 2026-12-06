@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Início')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container">
+    <h1 class="h3 mb-4">Bem-vindo(a) à Clínica Veterinária</h1>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h2 class="display-5" th:text="${totalTutores}">0</h2>
+                    <p class="card-text">Tutores cadastrados</p>
+                    <a th:href="@{/tutores}" class="btn btn-success">Ver tutores</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h2 class="display-5" th:text="${totalPets}">0</h2>
+                    <p class="card-text">Pets cadastrados</p>
+                    <a th:href="@{/pets}" class="btn btn-success">Ver pets</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center h-100">
+                <div class="card-body">
+                    <h2 class="display-5" th:text="${totalConsultas}">0</h2>
+                    <p class="card-text">Consultas registradas</p>
+                    <a th:href="@{/consultas}" class="btn btn-success">Ver consultas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Pet')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container" style="max-width: 640px">
+    <h1 class="h3 mb-3" th:text="${pet.id == null} ? 'Novo pet' : 'Editar pet'">Pet</h1>
+
+    <div th:replace="~{fragments :: mensagens}"></div>
+
+    <!-- se ainda não tem tutor cadastrado não dá pra cadastrar pet -->
+    <div th:if="${tutores.isEmpty()}" class="alert alert-warning">
+        Cadastre um tutor antes de cadastrar um pet.
+        <a th:href="@{/tutores/novo}">Cadastrar tutor</a>
+    </div>
+
+    <form th:action="@{/pets/salvar}" th:object="${pet}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome *</label>
+            <input type="text" th:field="*{nome}" class="form-control" th:errorclass="is-invalid">
+            <div th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="especie" class="form-label">Espécie *</label>
+                <input type="text" th:field="*{especie}" class="form-control" th:errorclass="is-invalid"
+                       placeholder="Cachorro, Gato...">
+                <div th:if="${#fields.hasErrors('especie')}" th:errors="*{especie}" class="invalid-feedback"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="raca" class="form-label">Raça</label>
+                <input type="text" th:field="*{raca}" class="form-control">
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="dataNascimento" class="form-label">Data de nascimento</label>
+            <input type="date" th:field="*{dataNascimento}" class="form-control" th:errorclass="is-invalid">
+            <div th:if="${#fields.hasErrors('dataNascimento')}" th:errors="*{dataNascimento}" class="invalid-feedback"></div>
+        </div>
+
+        <!-- o select manda só o id do tutor (tutor.id), o service busca o tutor completo no banco -->
+        <div class="mb-3">
+            <label for="tutor" class="form-label">Tutor *</label>
+            <select id="tutor" th:field="*{tutor.id}" class="form-select" required>
+                <option value="">Selecione...</option>
+                <option th:each="t : ${tutores}" th:value="${t.id}" th:text="${t.nome}"></option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a th:href="@{/pets}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>

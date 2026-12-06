@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Consultas')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments :: mensagens}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3">Consultas</h1>
+        <a th:href="@{/consultas/novo}" class="btn btn-success">+ Nova consulta</a>
+    </div>
+
+    <p th:if="${consultas.isEmpty()}" class="text-muted">Nenhuma consulta registrada ainda.</p>
+
+    <table th:unless="${consultas.isEmpty()}" class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Pet</th>
+            <th>Tutor</th>
+            <th>Motivo</th>
+            <th>Valor</th>
+            <th class="text-end">Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${consultas}">
+            <td th:text="${#temporals.format(c.data, 'dd/MM/yyyy')}"></td>
+            <td><a th:href="@{/pets/{id}(id=${c.pet.id})}" th:text="${c.pet.nome}"></a></td>
+            <!-- consulta -> pet -> tutor, passando pelos dois relacionamentos -->
+            <td th:text="${c.pet.tutor.nome}"></td>
+            <td th:text="${c.motivo}"></td>
+            <td th:text="${c.valor != null} ? 'R$ ' + ${#numbers.formatDecimal(c.valor, 1, 'POINT', 2, 'COMMA')} : '-'"></td>
+            <td class="text-end">
+                <a th:href="@{/consultas/{id}/editar(id=${c.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <form th:action="@{/consultas/{id}/excluir(id=${c.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Excluir esta consulta?');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

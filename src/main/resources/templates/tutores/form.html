@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tutor')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container" style="max-width: 640px">
+    <!-- se não tem id é cadastro novo, se tem é edição -->
+    <h1 class="h3 mb-3" th:text="${tutor.id == null} ? 'Novo tutor' : 'Editar tutor'">Tutor</h1>
+
+    <div th:replace="~{fragments :: mensagens}"></div>
+
+    <!-- th:object liga o form ao objeto "tutor" que o controller mandou -->
+    <form th:action="@{/tutores/salvar}" th:object="${tutor}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome *</label>
+            <input type="text" th:field="*{nome}" class="form-control" th:errorclass="is-invalid">
+            <div th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="telefone" class="form-label">Telefone *</label>
+            <input type="text" th:field="*{telefone}" class="form-control" th:errorclass="is-invalid"
+                   placeholder="(31) 99999-0000">
+            <div th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="email" class="form-label">E-mail</label>
+            <input type="text" th:field="*{email}" class="form-control" th:errorclass="is-invalid">
+            <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="invalid-feedback"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a th:href="@{/tutores}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>

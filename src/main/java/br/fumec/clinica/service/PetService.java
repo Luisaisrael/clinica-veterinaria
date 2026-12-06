@@ -9,9 +9,6 @@ import br.fumec.clinica.model.Pet;
 import br.fumec.clinica.model.Tutor;
 import br.fumec.clinica.repository.PetRepository;
 
-/**
- * Service de Pet: regras de negócio dos pets.
- */
 @Service
 @Transactional(readOnly = true)
 public class PetService {
@@ -39,7 +36,7 @@ public class PetService {
 
     /**
      * Cadastra ou atualiza um pet.
-     * Regra de negócio: o tutor informado precisa existir no banco.
+     * o tutor informado precisa existir no banco.
      */
     @Transactional
     public Pet salvar(Pet pet) {
@@ -56,7 +53,7 @@ public class PetService {
         }
 
         // Edição: copia os campos do formulário para o registro do banco,
-        // preservando o histórico de consultas (que o formulário não envia).
+        // preservando o histórico de consultas.
         Pet existente = buscarPorId(pet.getId());
         existente.setNome(pet.getNome());
         existente.setEspecie(pet.getEspecie());
