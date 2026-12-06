@@ -12,7 +12,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-
+import jakarta.validation.constraints.Pattern;
 /**
  *Tutor: representa o dono de um ou mais pets.
  * Relacionamento: Tutor 1 -- N Pet
@@ -31,7 +31,10 @@ public class Tutor {
     @Size(max = 100)
     private String nome;
 
+    // aceita telefone com DDD, fixo ou celular, com ou sem parênteses, espaço e hífen
     @NotBlank(message = "O telefone é obrigatório")
+    @Pattern(regexp = "^\\(?\\d{2}\\)?\\s?\\d{4,5}-?\\d{4}$",
+             message = "Telefone inválido. Use o formato (31) 99999-0000")
     @Size(max = 20)
     private String telefone;
 
