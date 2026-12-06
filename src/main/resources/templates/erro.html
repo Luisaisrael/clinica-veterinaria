@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Erro')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container">
+    <div class="alert alert-danger" th:text="${erro}">Erro</div>
+    <a th:href="@{/}" class="btn btn-secondary">Voltar ao início</a>
+</main>
+</body>
+</html>

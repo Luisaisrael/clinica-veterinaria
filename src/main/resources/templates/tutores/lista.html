@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tutores')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments :: mensagens}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3">Tutores</h1>
+        <a th:href="@{/tutores/novo}" class="btn btn-success">+ Novo tutor</a>
+    </div>
+
+    <p th:if="${tutores.isEmpty()}" class="text-muted">Nenhum tutor cadastrado ainda.</p>
+
+    <table th:unless="${tutores.isEmpty()}" class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th class="text-end">Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- th:each repete a linha pra cada tutor da lista -->
+        <tr th:each="t : ${tutores}">
+            <td><a th:href="@{/tutores/{id}(id=${t.id})}" th:text="${t.nome}"></a></td>
+            <td th:text="${t.telefone}"></td>
+            <td th:text="${t.email}"></td>
+            <td class="text-end">
+                <a th:href="@{/tutores/{id}/editar(id=${t.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <!-- excluir é POST, então precisa ser um form -->
+                <form th:action="@{/tutores/{id}/excluir(id=${t.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Excluir este tutor? Os pets e as consultas dele também serão excluídos.');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

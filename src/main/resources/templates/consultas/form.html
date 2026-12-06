@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Consulta')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container" style="max-width: 640px">
+    <h1 class="h3 mb-3" th:text="${consulta.id == null} ? 'Nova consulta' : 'Editar consulta'">Consulta</h1>
+
+    <div th:replace="~{fragments :: mensagens}"></div>
+
+    <div th:if="${pets.isEmpty()}" class="alert alert-warning">
+        Cadastre um pet antes de registrar uma consulta.
+        <a th:href="@{/pets/novo}">Cadastrar pet</a>
+    </div>
+
+    <form th:action="@{/consultas/salvar}" th:object="${consulta}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="data" class="form-label">Data *</label>
+                <input type="date" th:field="*{data}" class="form-control" th:errorclass="is-invalid">
+                <div th:if="${#fields.hasErrors('data')}" th:errors="*{data}" class="invalid-feedback"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="pet" class="form-label">Pet *</label>
+                <!-- igual no form de pet: manda só o id do pet -->
+                <select id="pet" th:field="*{pet.id}" class="form-select" required>
+                    <option value="">Selecione...</option>
+                    <option th:each="p : ${pets}" th:value="${p.id}"
+                            th:text="${p.nome} + ' (' + ${p.tutor.nome} + ')'"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="motivo" class="form-label">Motivo *</label>
+            <input type="text" th:field="*{motivo}" class="form-control" th:errorclass="is-invalid"
+                   placeholder="Vacina, check-up, ...">
+            <div th:if="${#fields.hasErrors('motivo')}" th:errors="*{motivo}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="diagnostico" class="form-label">Diagnóstico</label>
+            <textarea th:field="*{diagnostico}" class="form-control" rows="4" th:errorclass="is-invalid"></textarea>
+            <div th:if="${#fields.hasErrors('diagnostico')}" th:errors="*{diagnostico}" class="invalid-feedback"></div>
+        </div>
+
+        <div class="mb-3">
+            <label for="valor" class="form-label">Valor (R$)</label>
+            <input type="number" step="0.01" min="0" th:field="*{valor}" class="form-control" th:errorclass="is-invalid">
+            <div th:if="${#fields.hasErrors('valor')}" th:errors="*{valor}" class="invalid-feedback"></div>
+        </div>
+
+        <button type="submit" class="btn btn-success">Salvar</button>
+        <a th:href="@{/consultas}" class="btn btn-secondary">Cancelar</a>
+    </form>
+</main>
+</body>
+</html>

@@ -18,7 +18,6 @@ public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
 
     /**
      * Todas as consultas dos pets de um tutor.
-     * Navega por dois relacionamentos: Consulta -> Pet -> Tutor.
      */
     @Query("""
             SELECT c FROM Consulta c

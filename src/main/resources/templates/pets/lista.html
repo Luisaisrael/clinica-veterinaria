@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Pets')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar}"></nav>
+
+<main class="container">
+    <div th:replace="~{fragments :: mensagens}"></div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3">Pets</h1>
+        <a th:href="@{/pets/novo}" class="btn btn-success">+ Novo pet</a>
+    </div>
+
+    <p th:if="${pets.isEmpty()}" class="text-muted">Nenhum pet cadastrado ainda.</p>
+
+    <table th:unless="${pets.isEmpty()}" class="table table-striped align-middle">
+        <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Espécie</th>
+            <th>Raça</th>
+            <th>Nascimento</th>
+            <th>Tutor</th>
+            <th class="text-end">Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${pets}">
+            <td><a th:href="@{/pets/{id}(id=${p.id})}" th:text="${p.nome}"></a></td>
+            <td th:text="${p.especie}"></td>
+            <td th:text="${p.raca}"></td>
+            <td th:text="${p.dataNascimento != null} ? ${#temporals.format(p.dataNascimento, 'dd/MM/yyyy')} : '-'"></td>
+            <!-- p.tutor.nome: o thymeleaf navega pelo relacionamento -->
+            <td><a th:href="@{/tutores/{id}(id=${p.tutor.id})}" th:text="${p.tutor.nome}"></a></td>
+            <td class="text-end">
+                <a th:href="@{/pets/{id}/editar(id=${p.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
+                <form th:action="@{/pets/{id}/excluir(id=${p.id})}" method="post" class="d-inline"
+                      onsubmit="return confirm('Excluir este pet? As consultas dele também serão excluídas.');">
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

@@ -9,13 +9,11 @@ import br.fumec.clinica.model.Tutor;
 import br.fumec.clinica.repository.TutorRepository;
 
 /**
- * Service de Tutor: concentra as regras de negócio.
  *
  * O controller nunca acessa o repositório diretamente; ele sempre passa
- * por aqui. Assim, as regras ficam em um só lugar.
+ * por aqui. Assim, as regras ficam em um so lugar.
  *
- * @Transactional: cada método roda dentro de uma transação. Se der erro
- * no meio, tudo é desfeito (rollback). readOnly = true otimiza as consultas.
+ * @Transactional: cada metodo roda dentro de uma transaçao
  */
 @Service
 @Transactional(readOnly = true)
@@ -23,7 +21,7 @@ public class TutorService {
 
     private final TutorRepository tutorRepository;
 
-    /** Injeção de dependência pelo construtor: o Spring entrega o repositório pronto. */
+    /** Injeçao de dependência pelo construtor: o Spring entrega o repositório pronto. */
     public TutorService(TutorRepository tutorRepository) {
         this.tutorRepository = tutorRepository;
     }
@@ -59,7 +57,7 @@ public class TutorService {
         }
 
         // Edição: busca o registro do banco e copia só os campos do formulário.
-        // Assim a lista de pets (que o formulário não envia) é preservada.
+        // Assim a lista de pets é preservada.
         // Não é preciso chamar save(): dentro da transação, o Hibernate detecta
         // a alteração ("dirty checking") e faz o UPDATE sozinho.
         Tutor existente = buscarPorId(tutor.getId());
@@ -69,10 +67,7 @@ public class TutorService {
         return existente;
     }
 
-    /**
-     * Exclui o tutor. Pelo cascade definido na entidade, os pets dele
-     * e as consultas desses pets também são excluídos.
-     */
+
     @Transactional
     public void excluir(Long id) {
         Tutor tutor = buscarPorId(id);
